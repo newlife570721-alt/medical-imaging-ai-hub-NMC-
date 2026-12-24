@@ -14,6 +14,7 @@ typically `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
 
 - Responsive dashboard and navigation.
 - CT / MRI / PET-CT modality selection.
+- Standalone browser-based DICOM viewer at [`dicom-viewer.html`](dicom-viewer.html), supporting uncompressed, single-frame monochrome DICOM images and local ZIP extraction.
 - Browser-local file selection and filename/size display.
 - Temporary demo task creation, simulated completion, task history.
 - Clearly labelled illustrative result viewer with working demo controls.
@@ -22,9 +23,10 @@ typically `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
 
 ## Important limitations
 
-- No backend, database, authentication, access control, server-side upload, DICOM parsing, anonymization, PACS/DICOMweb integration, or audit log.
+- No backend, database, authentication, access control, server-side upload, DICOM anonymization, PACS/DICOMweb integration, or audit log. The standalone viewer parses only the limited DICOM subset listed above.
 - No AI inference, segmentation, diagnosis, measurements, or PET SUV calculations. The result viewer is an illustration only.
 - Files are selected by the browser but are not uploaded. Task metadata exists only in page memory and is cleared on reload.
+- The standalone viewer loads `dicom-parser` and `JSZip` from jsDelivr; access to those libraries requires a network connection.
 - The site is public and has no login. Do not use identifiable patient data or real patient studies.
 - External tools are independent services. Review their privacy policies, data handling, modality support, and terms before any external upload.
 
